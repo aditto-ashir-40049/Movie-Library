@@ -14,12 +14,15 @@ export class UserListComponent {
   userInfo: User = localStorage.getItem('user')
     ? JSON.parse(localStorage.getItem('user') || '{}')
     : null;
+  showSuccessMessage = false;
+  successMessage = '';
 
   constructor(private authService: UserService) {}
 
   ngOnInit() {
     this.loadData();
   }
+
   goBack() {
     window.history.back();
   }
@@ -28,7 +31,7 @@ export class UserListComponent {
     this.authService.getUsers().subscribe({
       next: (response) => {
         this.users = response.filter((user: User) => user.role == 'user');
-        console.log(this.users); // Filter out admin users
+        console.log(this.users);
       },
       error: (err) => {
         console.error('Error fetching data:', err);
@@ -37,28 +40,39 @@ export class UserListComponent {
   }
 
   addFriend(id: number) {
-    const user: User = localStorage.getItem('user')
-      ? JSON.parse(localStorage.getItem('user') || '{}')
-      : null;
-    console.log([user.friends, id]);
-
-    const updatedFriends = user.friends?.includes(id)
-      ? user.friends
-      : [...(user.friends || []), id];
+    const user: User = JSON.parse(localStorage.getItem('user') || '{}');
+    
+    // Initialize friends array if it doesn't exist
+    const currentFriends = user.friends || [];
+    
+    // Check if already friends
+    if (currentFriends.includes(id)) {
+      this.showSuccessMessage = true;
+      this.successMessage = 'Already friends!';
+      setTimeout(() => this.showSuccessMessage = false, 3000);
+      return;
+    }
 
     const updatedUser = {
       ...user,
-      friends: updatedFriends, // WRONG if watchList undefined
+      friends: [...currentFriends, id]
     };
+
     this.authService.updateUser(updatedUser).subscribe({
       next: (response) => {
         console.log(response);
         if (response) {
           localStorage.setItem('user', JSON.stringify(response));
+          this.showSuccessMessage = true;
+          this.successMessage = 'Friend added successfully!';
+          setTimeout(() => this.showSuccessMessage = false, 3000);
+          
+          // Update the local userInfo
+          this.userInfo = response;
         }
       },
       error: (err) => {
-        console.error('Error fetching data:', err);
+        console.error('Error updating user:', err);
       },
     });
   }

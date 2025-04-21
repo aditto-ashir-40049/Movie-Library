@@ -11,28 +11,25 @@ import { UserService } from '../user.service';
 })
 export class FriendListComponent {
   users: User[] = [];
+  showSuccessMessage = false;
+  successMessage = '';
 
   constructor(private authService: UserService) {}
 
   ngOnInit() {
     this.loadData();
   }
+
   goBack() {
     window.history.back();
   }
+
   loadData() {
     this.authService.getUsers().subscribe({
       next: (response) => {
-        console.log(response);
-        this.users = response.filter((movie: User) => {
-          const user: User = localStorage.getItem('user')
-            ? JSON.parse(localStorage.getItem('user') || '{}')
-            : null;
-
-          const friends = user.friends || [];
-          return friends.includes(movie.id);
-        });
-
+        const user: User = JSON.parse(localStorage.getItem('user') || '{}');
+        const friends = user.friends || [];
+        this.users = response.filter((friend: User) => friends.includes(friend.id));
         console.log(this.users);
       },
       error: (err) => {
@@ -42,49 +39,51 @@ export class FriendListComponent {
   }
 
   shareWatchList(userData: User) {
-    const user: User = localStorage.getItem('user')
-      ? JSON.parse(localStorage.getItem('user') || '{}')
-      : null;
+    const user: User = JSON.parse(localStorage.getItem('user') || '{}');
+    
+    // Check if user has a watchlist to share
+    if (!user.watchList || user.watchList.length === 0) {
+      this.showSuccessMessage = true;
+      this.successMessage = 'Your watchlist is empty!';
+      setTimeout(() => this.showSuccessMessage = false, 3000);
+      return;
+    }
 
     const updatedUser = {
       ...userData,
-      watchList: [...(userData?.watchList || []), ...(user.watchList || [])],
+      watchList: [...new Set([...(userData?.watchList || []), ...(user.watchList || [])])],
     };
 
     this.authService.updateUser(updatedUser).subscribe({
       next: (response) => {
         console.log(response);
+        this.showSuccessMessage = true;
+        this.successMessage = 'Watchlist shared successfully!';
+        setTimeout(() => this.showSuccessMessage = false, 3000);
       },
       error: (err) => {
-        console.error('Error fetching data:', err);
+        console.error('Error sharing watchlist:', err);
       },
     });
   }
 
   removeFriend(id: number) {
-    const user: User = localStorage.getItem('user')
-      ? JSON.parse(localStorage.getItem('user') || '{}')
-      : null;
-    console.log([user.friends, id]);
-
-    const updatedFriends = user.friends?.includes(id)
-      ? user.friends.filter((friendId) => friendId !== id)
-      : [...(user.friends || []), id];
+    const user: User = JSON.parse(localStorage.getItem('user') || '{}');
+    const updatedFriends = (user.friends || []).filter(friendId => friendId !== id);
 
     const updatedUser = {
       ...user,
-      friends: updatedFriends, // WRONG if watchList undefined
+      friends: updatedFriends,
     };
+
     this.authService.updateUser(updatedUser).subscribe({
       next: (response) => {
         console.log(response);
-        if (response) {
-          localStorage.setItem('user', JSON.stringify(response));
-          this.loadData();
-        }
+        localStorage.setItem('user', JSON.stringify(response));
+        this.loadData();
       },
       error: (err) => {
-        console.error('Error fetching data:', err);
+        console.error('Error removing friend:', err);
       },
     });
   }

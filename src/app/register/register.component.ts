@@ -44,21 +44,27 @@ export class RegisterComponent {
   }
 
   onSubmit() {
-    console.log(this.registerForm.value);
     if (this.registerForm.valid) {
       this.isLoading = true;
-      // Simulate API call
-      this.authService.postUser(this.registerForm.value).subscribe({
+      
+      // Create the user object with additional fields
+      const userData = {
+        ...this.registerForm.value,
+        role: 'user', // Add default role
+        watchList: [], // Initialize empty watchList
+        friends: []    // Initialize empty friends array
+      };
+
+      this.authService.postUser(userData).subscribe({
         next: (response) => {
-          console.log(response);
-          if (response) {
-            // localStorage.setItem('user', JSON.stringify(response));
-            this.isLoading = false;
-            this.router.navigate(['/login']);
-          }
+          console.log('Registration successful:', response);
+          this.isLoading = false;
+          this.router.navigate(['/login']);
         },
         error: (err) => {
-          console.error('Error fetching data:', err);
+          console.error('Registration error:', err);
+          this.isLoading = false;
+          // Handle error (show message to user)
         },
       });
     }
