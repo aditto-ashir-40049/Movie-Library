@@ -14,12 +14,9 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import {} from '@angular/material/snack-bar';
 import { Router } from '@angular/router';
-// import { Store } from '@ngrx/store';
 import { MatMenuModule } from '@angular/material/menu';
 import { UserService } from '../../user.service';
 
-// import { AuthService } from '../services/auth.service';
-// import { loginSuccess } from '../store/auth.actions';
 
 @Component({
   selector: 'app-login',
