@@ -1,0 +1,351 @@
+<!-- movie-form.component.html -->
+<div class="max-w-4xl mx-auto p-6 bg-white rounded-lg shadow-md my-5">
+  <h2 class="text-2xl font-bold mb-6 text-gray-800">{{ buttonText }}</h2>
+  <button (click)="goBack()" class="p-2 bg-gray-200 rounded ms-12 mt-5">
+    ← Back
+  </button>
+
+  <form [formGroup]="movieForm" (ngSubmit)="onSubmit()" class="space-y-4">
+    <!-- Poster and Basic Info -->
+
+    <div class="space-y-4">
+      <!-- Title -->
+      <div>
+        <label for="Title" class="block text-sm font-medium text-gray-700"
+          >Title</label
+        >
+        <input
+          type="text"
+          id="Title"
+          formControlName="Title"
+          class="w-full border border-gray-300 rounded pl-3 pr-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        />
+        <p
+          *ngIf="
+            movieForm.get('Title')?.touched && movieForm.get('Title')?.invalid
+          "
+          class="text-sm text-red-500 mt-1"
+        >
+          {{
+            movieForm.get("Title")?.hasError("required") && "Title is required"
+          }}
+        </p>
+      </div>
+      <div>
+        <label for="Title" class="block text-sm font-medium text-gray-700"
+          >Poster</label
+        >
+        <input
+          type="text"
+          id="Poster"
+          formControlName="Poster"
+          class="w-full border border-gray-300 rounded pl-3 pr-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        />
+      </div>
+      <p
+        *ngIf="
+          movieForm.get('Poster')?.touched && movieForm.get('Poster')?.invalid
+        "
+        class="text-sm text-red-500 mt-1"
+      >
+        {{
+          movieForm.get("Poster")?.hasError("required") && "Poster is required"
+        }}
+      </p>
+      <!-- Year, Rated, Runtime -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div>
+          <label for="Year" class="block text-sm font-medium text-gray-700"
+            >Year</label
+          >
+          <input
+            type="text"
+            id="Year"
+            formControlName="Year"
+            class="w-full border border-gray-300 rounded pl-3 pr-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+          <p
+            *ngIf="
+              movieForm.get('Year')?.touched && movieForm.get('Year')?.invalid
+            "
+            class="text-sm text-red-500 mt-1"
+          >
+            {{
+              movieForm.get("Year")?.hasError("required") && "Year is required"
+            }}
+          </p>
+        </div>
+        <div>
+          <label for="Rated" class="block text-sm font-medium text-gray-700"
+            >Rated</label
+          >
+          <input
+            type="text"
+            id="Rated"
+            formControlName="Rated"
+            class="w-full border border-gray-300 rounded pl-3 pr-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+        </div>
+        <div>
+          <label for="Runtime" class="block text-sm font-medium text-gray-700"
+            >Runtime</label
+          >
+          <input
+            type="text"
+            id="Runtime"
+            formControlName="Runtime"
+            class="w-full border border-gray-300 rounded pl-3 pr-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+        </div>
+      </div>
+
+      <!-- Released, imdbRating, Metascore -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div>
+          <label for="Released" class="block text-sm font-medium text-gray-700"
+            >Released</label
+          >
+          <input
+            type="text"
+            id="Released"
+            formControlName="Released"
+            class="w-full border border-gray-300 rounded pl-3 pr-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+        </div>
+        <div>
+          <label
+            for="imdbRating"
+            class="block text-sm font-medium text-gray-700"
+            >IMDb Rating</label
+          >
+          <input
+            type="text"
+            id="imdbRating"
+            formControlName="imdbRating"
+            class="w-full border border-gray-300 rounded pl-3 pr-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+        </div>
+        <div>
+          <label for="Metascore" class="block text-sm font-medium text-gray-700"
+            >Metascore</label
+          >
+          <input
+            type="text"
+            id="Metascore"
+            formControlName="Metascore"
+            class="w-full border border-gray-300 rounded pl-3 pr-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- Genre, Director, Writer -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div>
+        <label for="Genre" class="block text-sm font-medium text-gray-700"
+          >Genre</label
+        >
+        <input
+          type="text"
+          id="Genre"
+          formControlName="Genre"
+          class="w-full border border-gray-300 rounded pl-3 pr-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        />
+        <p
+          *ngIf="
+            movieForm.get('Genre')?.touched && movieForm.get('Genre')?.invalid
+          "
+          class="text-sm text-red-500 mt-1"
+        >
+          {{
+            movieForm.get("Genre")?.hasError("required") && "Genre is required"
+          }}
+        </p>
+      </div>
+      <div>
+        <label for="Director" class="block text-sm font-medium text-gray-700"
+          >Director</label
+        >
+        <input
+          type="text"
+          id="Director"
+          formControlName="Director"
+          class="w-full border border-gray-300 rounded pl-3 pr-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        />
+        <p
+          *ngIf="
+            movieForm.get('Director')?.touched &&
+            movieForm.get('Director')?.invalid
+          "
+          class="text-sm text-red-500 mt-1"
+        >
+          {{
+            movieForm.get("Director")?.hasError("required") &&
+              "Director is required"
+          }}
+        </p>
+      </div>
+      <div>
+        <label for="Writer" class="block text-sm font-medium text-gray-700"
+          >Writer</label
+        >
+        <input
+          type="text"
+          id="Writer"
+          formControlName="Writer"
+          class="w-full border border-gray-300 rounded pl-3 pr-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        />
+        <p
+          *ngIf="
+            movieForm.get('Writer')?.touched && movieForm.get('Writer')?.invalid
+          "
+          class="text-sm text-red-500 mt-1"
+        >
+          {{
+            movieForm.get("Writer")?.hasError("required") &&
+              "Writer is required"
+          }}
+        </p>
+      </div>
+    </div>
+
+    <!-- Actors -->
+    <div>
+      <label for="Actors" class="block text-sm font-medium text-gray-700"
+        >Actors</label
+      >
+      <input
+        type="text"
+        id="Actors"
+        formControlName="Actors"
+        class="w-full border border-gray-300 rounded pl-3 pr-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+      />
+    </div>
+
+    <!-- Plot -->
+    <div>
+      <label for="Plot" class="block text-sm font-medium text-gray-700"
+        >Plot</label
+      >
+      <textarea
+        id="Plot"
+        formControlName="Plot"
+        rows="3"
+        class="w-full border border-gray-300 rounded pl-3 pr-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+      ></textarea>
+    </div>
+
+    <!-- Language, Country, Awards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div>
+        <label for="Language" class="block text-sm font-medium text-gray-700"
+          >Language</label
+        >
+        <input
+          type="text"
+          id="Language"
+          formControlName="Language"
+          class="w-full border border-gray-300 rounded pl-3 pr-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        />
+      </div>
+      <div>
+        <label for="Country" class="block text-sm font-medium text-gray-700"
+          >Country</label
+        >
+        <input
+          type="text"
+          id="Country"
+          formControlName="Country"
+          class="w-full border border-gray-300 rounded pl-3 pr-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        />
+      </div>
+      <div>
+        <label for="Awards" class="block text-sm font-medium text-gray-700"
+          >Awards</label
+        >
+        <input
+          type="text"
+          id="Awards"
+          formControlName="Awards"
+          class="w-full border border-gray-300 rounded pl-3 pr-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        />
+      </div>
+    </div>
+
+    <!-- Type, DVD, BoxOffice -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div>
+        <label for="Type" class="block text-sm font-medium text-gray-700"
+          >Type</label
+        >
+        <select
+          id="Type"
+          formControlName="Type"
+          class="w-full border border-gray-300 rounded pl-3 pr-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        >
+          <option value="movie">Movie</option>
+          <option value="series">Series</option>
+          <option value="episode">Episode</option>
+        </select>
+      </div>
+      <div>
+        <label for="DVD" class="block text-sm font-medium text-gray-700"
+          >DVD Release</label
+        >
+        <input
+          type="text"
+          id="DVD"
+          formControlName="DVD"
+          class="w-full border border-gray-300 rounded pl-3 pr-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        />
+      </div>
+      <div>
+        <label for="BoxOffice" class="block text-sm font-medium text-gray-700"
+          >Box Office</label
+        >
+        <input
+          type="text"
+          id="BoxOffice"
+          formControlName="BoxOffice"
+          class="w-full border border-gray-300 rounded pl-3 pr-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        />
+      </div>
+    </div>
+
+    <!-- Production, Website -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div>
+        <label for="Production" class="block text-sm font-medium text-gray-700"
+          >Production</label
+        >
+        <input
+          type="text"
+          id="Production"
+          formControlName="Production"
+          class="w-full border border-gray-300 rounded pl-3 pr-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        />
+      </div>
+      <div>
+        <label for="Website" class="block text-sm font-medium text-gray-700"
+          >Website</label
+        >
+        <input
+          type="url"
+          id="Website"
+          formControlName="Website"
+          class="w-full border border-gray-300 rounded pl-3 pr-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        />
+      </div>
+    </div>
+
+    <!-- Submit Button -->
+    <div class="flex justify-end pt-4">
+      <button
+        type="submit"
+        class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+      >
+        {{ buttonText }}
+      </button>
+    </div>
+  </form>
+</div>

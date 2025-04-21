@@ -1,0 +1,57 @@
+.login-container {
+  max-width: 500px;
+  margin: 2rem auto;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.login-title {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #3f51b5;
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+
+.login-subtitle {
+  text-align: center;
+  color: rgba(0, 0, 0, 0.6);
+  margin-bottom: 2rem;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.login-button {
+  height: 48px;
+  font-size: 1rem;
+  font-weight: 500;
+  border-radius: 4px;
+}
+
+.login-divider {
+  margin: 1.5rem 0;
+  color: rgba(0, 0, 0, 0.38);
+}
+
+.register-prompt {
+  text-align: center;
+  color: rgba(0, 0, 0, 0.6);
+
+  p {
+    margin-bottom: 1rem;
+  }
+}
+
+.register-button {
+  border-radius: 4px;
+  padding: 0 2rem;
+}

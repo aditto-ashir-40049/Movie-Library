@@ -1,0 +1,217 @@
+<button (click)="goBack()" class="p-2 bg-gray-200 rounded ms-12 mt-5">
+  ← Back
+</button>
+<div class="flex justify-center items-center min-h-screen bg-gray-100">
+  <form
+    [formGroup]="registerForm"
+    (ngSubmit)="onSubmit()"
+    class="w-full max-w-3xl bg-white shadow-md rounded-xl p-8"
+  >
+    <div class="text-center mb-6">
+      <div class="text-3xl text-blue-500 mb-2">🔒</div>
+      <h2 class="text-xl font-bold">Create Account</h2>
+      <p class="text-sm text-gray-500">
+        Join our community and get started today
+      </p>
+    </div>
+
+    <div class="border-b mb-4 pb-4">
+      <p class="font-semibold text-gray-700 mb-2">Personal Information</p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- Full Name -->
+        <div>
+          <label class="block mb-1 text-sm font-medium text-gray-700"
+            >Full Name</label
+          >
+          <input
+            formControlName="fullName"
+            placeholder="Full Name"
+            class="w-full border border-gray-300 rounded p-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+          <p
+            *ngIf="
+              registerForm.get('fullName')?.touched &&
+              registerForm.get('fullName')?.invalid
+            "
+            class="text-sm text-red-500 mt-1"
+          >
+            Full Name is required
+          </p>
+        </div>
+
+        <!-- Email -->
+        <div>
+          <label class="block mb-1 text-sm font-medium text-gray-700"
+            >Email</label
+          >
+          <input
+            formControlName="email"
+            type="email"
+            placeholder="Email"
+            class="w-full border border-gray-300 rounded p-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+          <p
+            *ngIf="
+              registerForm.get('email')?.touched &&
+              registerForm.get('email')?.invalid
+            "
+            class="text-sm text-red-500 mt-1"
+          >
+            {{
+              registerForm.get("email")?.hasError("required")
+                ? "Email is required"
+                : "Invalid email"
+            }}
+          </p>
+        </div>
+
+        <!-- Password -->
+        <div>
+          <label class="block mb-1 text-sm font-medium text-gray-700"
+            >Password</label
+          >
+          <input
+            formControlName="password"
+            type="password"
+            placeholder="Password"
+            class="w-full border border-gray-300 rounded p-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+          <p
+            *ngIf="
+              registerForm.get('password')?.touched &&
+              registerForm.get('password')?.invalid
+            "
+            class="text-sm text-red-500 mt-1"
+          >
+            Password is required
+          </p>
+        </div>
+
+        <!-- Phone Number -->
+        <div>
+          <label class="block mb-1 text-sm font-medium text-gray-700"
+            >Phone Number</label
+          >
+          <input
+            formControlName="phoneNumber"
+            placeholder="Phone Number"
+            class="w-full border border-gray-300 rounded p-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+          <p
+            *ngIf="
+              registerForm.get('phoneNumber')?.touched &&
+              registerForm.get('phoneNumber')?.invalid
+            "
+            class="text-sm text-red-500 mt-1"
+          >
+            Phone number is required
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <p class="font-semibold text-gray-700 mb-2">Additional Details</p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+        <!-- Age -->
+        <div>
+          <input
+            formControlName="age"
+            placeholder="Age"
+            class="w-full border border-gray-300 rounded p-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+          <p
+            *ngIf="
+              registerForm.get('age')?.touched &&
+              registerForm.get('age')?.invalid
+            "
+            class="text-sm text-red-500 mt-1"
+          >
+            Age is required
+          </p>
+        </div>
+
+        <!-- Gender -->
+        <div>
+          <select
+            formControlName="gender"
+            class="w-full border border-gray-300 rounded p-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          >
+            <option value="">Gender</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+          </select>
+          <p
+            *ngIf="
+              registerForm.get('gender')?.touched &&
+              registerForm.get('gender')?.invalid
+            "
+            class="text-sm text-red-500 mt-1"
+          >
+            Gender is required
+          </p>
+        </div>
+
+        <!-- Date of Birth -->
+        <div>
+          <input
+            formControlName="dateOfBirth"
+            type="date"
+            placeholder="Date of Birth"
+            class="w-full border border-gray-300 rounded p-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+          <p
+            *ngIf="
+              registerForm.get('dateOfBirth')?.touched &&
+              registerForm.get('dateOfBirth')?.invalid
+            "
+            class="text-sm text-red-500 mt-1"
+          >
+            Date of Birth is required
+          </p>
+        </div>
+
+        <!-- Address -->
+        <div>
+          <input
+            formControlName="address"
+            placeholder="Address"
+            class="w-full border border-gray-300 rounded p-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+        </div>
+
+        <!-- City -->
+        <div>
+          <input
+            formControlName="city"
+            placeholder="City"
+            class="w-full border border-gray-300 rounded p-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+        </div>
+
+        <!-- Country -->
+        <div>
+          <input
+            formControlName="country"
+            placeholder="Country"
+            class="w-full border border-gray-300 rounded p-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+        </div>
+      </div>
+    </div>
+
+    <button
+      type="submit"
+      class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 rounded-md transition"
+    >
+      REGISTER NOW
+    </button>
+
+    <div class="text-center mt-4 text-sm text-gray-600">
+      Already have an account?
+      <a href="login" class="text-blue-600 hover:underline">Sign in</a>
+    </div>
+  </form>
+</div>

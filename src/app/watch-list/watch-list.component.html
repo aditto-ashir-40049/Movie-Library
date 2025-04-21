@@ -1,0 +1,25 @@
+<button (click)="goBack()" class="flex items-center px-4 py-2 bg-white hover:bg-gray-50 text-gray-700 rounded-lg shadow-sm hover:shadow transition-all duration-200 ml-12 mt-6 border border-gray-200">
+  <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+  </svg>
+  <span class="font-medium">Back</span>
+</button>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6 mx-12 my-8">
+  @for (movie of movies; track movie.id) {
+  <div class="transform hover:-translate-y-1 transition-all duration-300">
+    <app-movie-list-item
+      [id]="movie.id"
+      [title]="movie.Title"
+      [year]="movie.Year"
+      [posterUrl]="movie.Poster"
+      [loadData]="loadData"
+      class="bg-white rounded-lg overflow-hidden shadow hover:shadow-md transition-shadow duration-300"
+    ></app-movie-list-item>
+  </div>
+  } @empty {
+  <p class="col-span-full text-center py-12 text-gray-500 bg-gray-50 rounded-lg border border-gray-200">
+    No movies found in your collection
+  </p>
+  }
+</div>
